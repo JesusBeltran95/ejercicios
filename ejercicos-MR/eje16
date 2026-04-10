@@ -1,0 +1,51 @@
+public class Ejercicio16BusquedaBinaria {
+
+    /**
+     * Función auxiliar para iniciar la búsqueda binaria.
+     */
+    public static int buscar(int[] arreglo, int objetivo) {
+        return binariaRecursiva(arreglo, objetivo, 0, arreglo.length - 1);
+    }
+
+    /**
+     * Lógica recursiva de la búsqueda binaria.
+     */
+    private static int binariaRecursiva(int[] arreglo, int objetivo, int inicio, int fin) {
+        // 1. Caso Base: Rango agotado (no encontrado)
+        if (inicio > fin) {
+            return -1;
+        }
+
+        // Calcular el punto medio
+        int medio = inicio + (fin - inicio) / 2;
+
+        // 2. Caso Base: Encontrado en el medio
+        if (arreglo[medio] == objetivo) {
+            return medio;
+        }
+
+        // 3. Casos Recursivos
+        if (objetivo < arreglo[medio]) {
+            // Buscar en la mitad izquierda
+            return binariaRecursiva(arreglo, objetivo, inicio, medio - 1);
+        } else {
+            // Buscar en la mitad derecha
+            return binariaRecursiva(arreglo, objetivo, medio + 1, fin);
+        }
+    }
+
+    public static void main(String[] args) {
+        // El arreglo DEBE estar ordenado
+        int[] listaOrdenada = {2, 8, 10, 33, 45, 70, 90};
+        int objetivo = 45;
+        
+        int posicion = buscar(listaOrdenada, objetivo);
+
+        System.out.println("--- Ejercicio 16: Búsqueda Binaria ---");
+        if (posicion != -1) {
+            System.out.println("El valor " + objetivo + " se encuentra en el índice: " + posicion);
+        } else {
+            System.out.println("El valor no existe en el arreglo.");
+        }
+    }
+}

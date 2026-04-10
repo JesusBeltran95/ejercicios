@@ -1,0 +1,40 @@
+public class Ejercicio19DiagonalPrincipal {
+
+    /**
+     * Función auxiliar para iniciar la suma de la diagonal desde el índice 0.
+     */
+    public static int sumarDiagonal(int[][] matriz) {
+        // Validar que la matriz sea cuadrada
+        if (matriz.length != matriz[0].length) {
+            throw new IllegalArgumentException("La matriz debe ser cuadrada.");
+        }
+        return sumaDiagonalRecursiva(matriz, 0);
+    }
+
+    /**
+     * Lógica recursiva para sumar elementos [i][i].
+     */
+    private static int sumaDiagonalRecursiva(int[][] matriz, int i) {
+        // 1. Caso Base: Cuando el índice alcanza el tamaño de la matriz
+        if (i == matriz.length) {
+            return 0;
+        }
+
+        // 2. Caso Recursivo: Elemento en la diagonal + siguiente
+        return matriz[i][i] + sumaDiagonalRecursiva(matriz, i + 1);
+    }
+
+    public static void main(String[] args) {
+        int[][] matrizCuadrada = {
+            {5, 1, 9},
+            {3, 8, 2},
+            {6, 4, 7}
+        };
+
+        int resultado = sumarDiagonal(matrizCuadrada);
+
+        System.out.println("--- Ejercicio 19: Suma Diagonal Principal ---");
+        System.out.println("La suma de la diagonal es: " + resultado);
+        // Resultado esperado: 5 + 8 + 7 = 20
+    }
+}

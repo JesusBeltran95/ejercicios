@@ -1,0 +1,36 @@
+public class Ejercicio8Modulo {
+
+    /**
+     * Calcula el residuo de la división de forma recursiva usando restas.
+     * @param a Dividendo
+     * @param b Divisor
+     * @return El resto o módulo (a % b)
+     */
+    public static int moduloRecursivo(int a, int b) {
+        // Manejo de error: división por cero
+        if (b == 0) {
+            throw new ArithmeticException("No se puede calcular el módulo con divisor cero");
+        }
+
+        // 1. Caso Base: Cuando el dividendo es menor al divisor, 
+        // lo que queda es el residuo.
+        if (a < b) {
+            return a;
+        } 
+        
+        // 2. Caso Recursivo: Seguimos restando b al dividendo
+        else {
+            return moduloRecursivo(a - b, b);
+        }
+    }
+
+    public static void main(String[] args) {
+        int a = 14;
+        int b = 3;
+        int resultado = moduloRecursivo(a, b);
+        
+        System.out.println("--- Ejercicio 8: Módulo por Restas ---");
+        System.out.println("El residuo de " + a + " / " + b + " es: " + resultado);
+        // Resultado esperado: 2 (porque 14 - 3 - 3 - 3 - 3 = 2)
+    }
+}

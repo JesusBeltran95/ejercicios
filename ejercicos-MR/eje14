@@ -1,0 +1,44 @@
+public class Ejercicio14MaximoArreglo {
+
+    /**
+     * Función auxiliar para iniciar la búsqueda del máximo.
+     */
+    public static int buscarMaximo(int[] arreglo) {
+        if (arreglo.length == 0) {
+            throw new IllegalArgumentException("El arreglo no puede estar vacío");
+        }
+        return encontrarMayor(arreglo, 0);
+    }
+
+    /**
+     * Función recursiva que compara elementos.
+     * @param arreglo El arreglo de números
+     * @param indice La posición actual
+     * @return El valor máximo encontrado
+     */
+    private static int encontrarMayor(int[] arreglo, int indice) {
+        // 1. Caso Base: Si estamos en el último elemento
+        if (indice == arreglo.length - 1) {
+            return arreglo[indice];
+        }
+
+        // 2. Caso Recursivo: 
+        // Comparamos el actual con el máximo del "resto" del arreglo
+        int maximoDelResto = encontrarMayor(arreglo, indice + 1);
+
+        if (arreglo[indice] > maximoDelResto) {
+            return arreglo[indice];
+        } else {
+            return maximoDelResto;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] datos = {15, 72, 8, 91, 24};
+        int max = buscarMaximo(datos);
+
+        System.out.println("--- Ejercicio 14: Valor Máximo en Arreglo ---");
+        System.out.println("El valor máximo encontrado es: " + max);
+        // Resultado esperado: 91
+    }
+}

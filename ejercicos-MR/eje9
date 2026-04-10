@@ -1,0 +1,29 @@
+public class Ejercicio9MCD {
+
+    /**
+     * Calcula el Máximo Común Divisor mediante el algoritmo de Euclides.
+     * @param a Primer número
+     * @param b Segundo número
+     * @return El MCD de a y b
+     */
+    public static int calcularMCD(int a, int b) {
+        // 1. Caso Base: Cuando b llega a 0, el MCD es a
+        if (b == 0) {
+            return a;
+        } 
+        // 2. Caso Recursivo: Llamada con b y el residuo (a % b)
+        else {
+            return calcularMCD(b, a % b);
+        }
+    }
+
+    public static void main(String[] args) {
+        int num1 = 48;
+        int num2 = 18;
+        int resultado = calcularMCD(num1, num2);
+        
+        System.out.println("--- Ejercicio 9: Máximo Común Divisor ---");
+        System.out.println("El MCD de " + num1 + " y " + num2 + " es: " + resultado);
+        // Resultado esperado para 48 y 18: 6
+    }
+}

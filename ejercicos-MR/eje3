@@ -1,0 +1,27 @@
+public class Ejercicio3Factorial {
+
+    /**
+     * Calcula el factorial de n de forma recursiva.
+     * @param n El número del cual se desea el factorial
+     * @return El resultado del factorial (long para soportar números más grandes)
+     */
+    public static long calcularFactorial(int n) {
+        // 1. Caso Base: 0! y 1! son 1
+        if (n == 0 || n == 1) {
+            return 1;
+        } 
+        // 2. Caso Recursivo: n * factorial(n - 1)
+        else {
+            return n * calcularFactorial(n - 1);
+        }
+    }
+
+    public static void main(String[] args) {
+        int numero = 5;
+        long resultado = calcularFactorial(numero);
+        
+        System.out.println("--- Ejercicio 3: Factorial ---");
+        System.out.println("El factorial de " + numero + " es: " + resultado);
+        // Resultado esperado para 5: 120 (5 * 4 * 3 * 2 * 1)
+    }
+}

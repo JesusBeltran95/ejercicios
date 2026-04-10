@@ -1,0 +1,26 @@
+public class Ejercicio2Recursion {
+
+    /**
+     * Calcula la suma de los primeros n números naturales de forma recursiva.
+     * @param n El número límite superior
+     * @return La suma acumulada
+     */
+    public static int sumarNaturales(int n) {
+        // 1. Caso Base
+        if (n == 1) {
+            return 1;
+        } 
+        // 2. Caso Recursivo
+        else {
+            return n + sumarNaturales(n - 1);
+        }
+    }
+
+    public static void main(String[] args) {
+        int n = 5;
+        int resultado = sumarNaturales(n);
+        
+        System.out.println("--- Ejercicio 2: Suma Naturales ---");
+        System.out.println("La suma de los primeros " + n + " números es: " + resultado);
+    }
+}

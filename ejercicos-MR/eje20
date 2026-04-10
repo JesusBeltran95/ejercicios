@@ -1,0 +1,44 @@
+public class Ejercicio20DiagonalSecundaria {
+
+    /**
+     * Función auxiliar para iniciar la suma de la diagonal secundaria.
+     */
+    public static int sumarDiagonalSecundaria(int[][] matriz) {
+        if (matriz.length != matriz[0].length) {
+            throw new IllegalArgumentException("La matriz debe ser cuadrada.");
+        }
+        return sumaRecursiva(matriz, 0);
+    }
+
+    /**
+     * Lógica recursiva. 
+     * El índice 'i' representa la fila, 
+     * y la columna se calcula como (n - 1 - i).
+     */
+    private static int sumaRecursiva(int[][] matriz, int i) {
+        int n = matriz.length;
+
+        // 1. Caso Base: Cuando recorremos todas las filas
+        if (i == n) {
+            return 0;
+        }
+
+        // 2. Caso Recursivo: Elemento de la diagonal secundaria + siguiente
+        // La columna es: total de filas - 1 - fila actual
+        return matriz[i][n - 1 - i] + sumaRecursiva(matriz, i + 1);
+    }
+
+    public static void main(String[] args) {
+        int[][] matrizCuadrada = {
+            {5, 1, 9}, // [0][2] es 9
+            {3, 8, 2}, // [1][1] es 8
+            {6, 4, 7}  // [2][0] es 6
+        };
+
+        int resultado = sumarDiagonalSecundaria(matrizCuadrada);
+
+        System.out.println("--- Ejercicio 20: Suma Diagonal Secundaria ---");
+        System.out.println("La suma de la diagonal secundaria es: " + resultado);
+        // Resultado esperado: 9 + 8 + 6 = 23
+    }
+}

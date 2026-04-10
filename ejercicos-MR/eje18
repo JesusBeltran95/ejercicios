@@ -1,0 +1,48 @@
+public class Ejercicio18MaximoMatriz {
+
+    /**
+     * Función inicial que arranca la búsqueda en la posición (0,0).
+     */
+    public static int buscarMaximo(int[][] matriz) {
+        if (matriz.length == 0 || matriz[0].length == 0) {
+            throw new IllegalArgumentException("La matriz no puede estar vacía");
+        }
+        return encontrarMayor(matriz, 0, 0);
+    }
+
+    /**
+     * Función recursiva que compara el elemento actual con el máximo del resto.
+     */
+    private static int encontrarMayor(int[][] matriz, int fila, int col) {
+        // 1. Caso Base: Si terminamos todas las filas
+        if (fila == matriz.length) {
+            return Integer.MIN_VALUE;
+        }
+
+        // 2. Salto de Fila: Si terminamos las columnas de la fila actual
+        if (col == matriz[fila].length) {
+            return encontrarMayor(matriz, fila + 1, 0);
+        }
+
+        // 3. Caso Recursivo:
+        // Buscamos el máximo en el resto de la matriz
+        int maximoRestante = encontrarMayor(matriz, fila, col + 1);
+
+        // Comparamos el elemento actual con el máximo del resto
+        return Math.max(matriz[fila][col], maximoRestante);
+    }
+
+    public static void main(String[] args) {
+        int[][] datos = {
+            {12, 45, 6},
+            {8, 91, 23},
+            {54, 11, 30}
+        };
+
+        int max = buscarMaximo(datos);
+
+        System.out.println("--- Ejercicio 18: Valor Máximo en Matriz ---");
+        System.out.println("El valor máximo encontrado es: " + max);
+        // Resultado esperado: 91
+    }
+}

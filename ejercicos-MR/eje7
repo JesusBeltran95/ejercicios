@@ -1,0 +1,35 @@
+public class Ejercicio7Division {
+
+    /**
+     * Calcula el cociente de la división entera de forma recursiva usando restas.
+     * @param a Dividendo
+     * @param b Divisor
+     * @return El cociente entero
+     */
+    public static int divisionRecursiva(int a, int b) {
+        // Manejo de error: división por cero
+        if (b == 0) {
+            throw new ArithmeticException("No se puede dividir por cero");
+        }
+
+        // 1. Caso Base: Si el dividendo es menor al divisor, ya no cabe más.
+        if (a < b) {
+            return 0;
+        } 
+        
+        // 2. Caso Recursivo: 1 + división(a - b, b)
+        else {
+            return 1 + divisionRecursiva(a - b, b);
+        }
+    }
+
+    public static void main(String[] args) {
+        int a = 20;
+        int b = 5;
+        int resultado = divisionRecursiva(a, b);
+        
+        System.out.println("--- Ejercicio 7: División por Restas ---");
+        System.out.println(a + " dividido entre " + b + " es: " + resultado);
+        // Resultado esperado: 4 (porque 20 - 5 - 5 - 5 - 5 = 0, restamos 4 veces)
+    }
+}

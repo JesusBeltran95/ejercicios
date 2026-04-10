@@ -1,0 +1,31 @@
+public class Ejercicio11SumaDigitos {
+
+    /**
+     * Calcula la suma de los dígitos de un número de forma recursiva.
+     * @param n El número a procesar
+     * @return La suma de sus dígitos
+     */
+    public static int sumarDigitos(int n) {
+        // Aseguramos que el número sea positivo para el cálculo
+        n = Math.abs(n);
+
+        // 1. Caso Base: Si el número tiene un solo dígito
+        if (n < 10) {
+            return n;
+        } 
+        
+        // 2. Caso Recursivo: Último dígito + suma del resto del número
+        else {
+            return (n % 10) + sumarDigitos(n / 10);
+        }
+    }
+
+    public static void main(String[] args) {
+        int numero = 456;
+        int resultado = sumarDigitos(numero);
+        
+        System.out.println("--- Ejercicio 11: Suma de Dígitos ---");
+        System.out.println("La suma de los dígitos de " + numero + " es: " + resultado);
+        // Resultado esperado para 456: 4 + 5 + 6 = 15
+    }
+}

@@ -1,0 +1,35 @@
+public class Ejercicio13PromedioArreglo {
+
+    /**
+     * Función auxiliar para iniciar la recursión.
+     */
+    public static double calcularPromedio(int[] arreglo) {
+        if (arreglo.length == 0) return 0;
+        return sumarElementos(arreglo, 0) / (double) arreglo.length;
+    }
+
+    /**
+     * Función recursiva que suma los elementos de un arreglo.
+     * @param arreglo El arreglo de números
+     * @param indice La posición actual en el recorrido
+     * @return La suma total de los elementos
+     */
+    private static double sumarElementos(int[] arreglo, int indice) {
+        // 1. Caso Base: Cuando el índice llega al tamaño del arreglo
+        if (indice == arreglo.length) {
+            return 0;
+        }
+        
+        // 2. Caso Recursivo: Elemento actual + suma del resto
+        return arreglo[indice] + sumarElementos(arreglo, indice + 1);
+    }
+
+    public static void main(String[] args) {
+        int[] misNumeros = {10, 20, 30, 40, 50};
+        double resultado = calcularPromedio(misNumeros);
+        
+        System.out.println("--- Ejercicio 13: Promedio de Arreglo ---");
+        System.out.println("El promedio es: " + resultado);
+        // Resultado esperado: (10+20+30+40+50) / 5 = 30.0
+    }
+}

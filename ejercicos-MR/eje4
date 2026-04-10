@@ -1,0 +1,31 @@
+public class Ejercicio4Fibonacci {
+
+    /**
+     * Calcula el n-ésimo término de la serie de Fibonacci de forma recursiva.
+     * @param n La posición en la serie (empezando desde 0)
+     * @return El valor en esa posición
+     */
+    public static int calcularFibonacci(int n) {
+        // 1. Casos Base
+        if (n == 0) {
+            return 0;
+        }
+        if (n == 1) {
+            return 1;
+        }
+        
+        // 2. Caso Recursivo (Recursión Múltiple)
+        return calcularFibonacci(n - 1) + calcularFibonacci(n - 2);
+    }
+
+    public static void main(String[] args) {
+        int n = 6;
+        int resultado = calcularFibonacci(n);
+        
+        System.out.println("--- Ejercicio 4: Serie de Fibonacci ---");
+        System.out.println("El término en la posición " + n + " es: " + resultado);
+        
+        // Ejemplo de la serie: 0, 1, 1, 2, 3, 5, 8...
+        // Para n=6, el resultado es 8.
+    }
+}

@@ -1,0 +1,40 @@
+public class Ejercicio17SumaMatriz {
+
+    /**
+     * Función auxiliar para iniciar la suma desde la posición (0,0).
+     */
+    public static int sumarMatriz(int[][] matriz) {
+        return sumarRecursivo(matriz, 0, 0);
+    }
+
+    /**
+     * Lógica recursiva para recorrer filas y columnas.
+     */
+    private static int sumarRecursivo(int[][] matriz, int fila, int col) {
+        // 1. Caso Base: Si ya recorrimos todas las filas
+        if (fila == matriz.length) {
+            return 0;
+        }
+
+        // 2. Salto de Fila: Si terminamos las columnas de la fila actual
+        if (col == matriz[fila].length) {
+            return sumarRecursivo(matriz, fila + 1, 0);
+        }
+
+        // 3. Caso Recursivo: Elemento actual + siguiente columna
+        return matriz[fila][col] + sumarRecursivo(matriz, fila, col + 1);
+    }
+
+    public static void main(String[] args) {
+        int[][] datos = {
+            {1, 2, 3},
+            {4, 5, 6}
+        };
+
+        int total = sumarMatriz(datos);
+
+        System.out.println("--- Ejercicio 17: Suma de Matriz ---");
+        System.out.println("La suma total de la matriz es: " + total);
+        // Resultado esperado: 1+2+3+4+5+6 = 21
+    }
+}

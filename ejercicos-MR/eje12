@@ -1,0 +1,29 @@
+public class Ejercicio12InvertirNumero {
+
+    /**
+     * Función principal para invertir el número.
+     */
+    public static int invertir(int n) {
+        // Caso Base: un solo dígito
+        if (n < 10) {
+            return n;
+        }
+        
+        // Contamos cuántos dígitos tiene el número para saber por qué potencia de 10 multiplicar
+        int numDigitos = String.valueOf(n).length();
+        int ultimoDigito = n % 10;
+        int restoNumero = n / 10;
+        
+        // El último dígito se mueve a la posición más alta
+        return (int) (ultimoDigito * Math.pow(10, numDigitos - 1)) + invertir(restoNumero);
+    }
+
+    public static void main(String[] args) {
+        int numero = 1234;
+        int resultado = invertir(numero);
+        
+        System.out.println("--- Ejercicio 12: Invertir Número ---");
+        System.out.println("Número original: " + numero);
+        System.out.println("Número invertido: " + resultado);
+    }
+}

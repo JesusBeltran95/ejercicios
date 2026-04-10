@@ -1,0 +1,29 @@
+public class Ejercicio5Potencia {
+
+    /**
+     * Calcula la potencia de un número de forma recursiva.
+     * @param base El número que se va a multiplicar
+     * @param exponente Las veces que se multiplica la base
+     * @return El resultado de base^exponente
+     */
+    public static int calcularPotencia(int base, int exponente) {
+        // 1. Caso Base: Todo número elevado a la 0 es 1
+        if (exponente == 0) {
+            return 1;
+        } 
+        // 2. Caso Recursivo: base * potencia(base, exponente - 1)
+        else {
+            return base * calcularPotencia(base, exponente - 1);
+        }
+    }
+
+    public static void main(String[] args) {
+        int base = 2;
+        int exponente = 3;
+        int resultado = calcularPotencia(base, exponente);
+        
+        System.out.println("--- Ejercicio 5: Potencia ---");
+        System.out.println(base + " elevado a la " + exponente + " es: " + resultado);
+        // Resultado esperado para 2^3: 8 (2 * 2 * 2)
+    }
+}
